@@ -50,7 +50,7 @@ Two claims together, which neighbouring products cannot truthfully make:
 - **Tests are unassisted.** Starting and delayed tests give no help or feedback until the final submit.
 - **Mistake types in scope:** hanging own pieces, missed free pieces, missed threats; simple forks later.
 - **Model spend is capped** by a monthly budget; without budget the coach shows checked facts only.
-- **Undecided:** sign-in and multi-user data, mobile layouts, a stable public address for the private connector, Maia-2 as opponent.
+- **Undecided:** sign-in and multi-user data, mobile layouts, a stable public address for the private connector. (Maia-3 is built as an opponent, ADR 0012.)
 
 ## Brand Commitments
 

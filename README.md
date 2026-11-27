@@ -10,7 +10,7 @@ Players under ~1200 lose most games to the same misses — hanging pieces and mi
 
 ## What it does
 
-- **Play** against Stockfish (Maia-2 human-like opponent planned)
+- **Play** against Stockfish or Maia-3, a human-like opponent at a chosen rating band (ADR 0012)
 - **Analyse** games played here or synced from Chess.com (Lichess and PGN import planned)
 - **Find patterns** as rates with denominators, per time control, against a frozen baseline of your own games
 - **Coach** with explanations that are checked against the engine and rules before you see them
@@ -37,7 +37,7 @@ the engine and rules confirmed, with a note.
 | Works | Not yet |
 |---|---|
 | Play vs Stockfish (click to move, Level 1-10, resign, PGN download) | Real-game before/after rates; AI-written practice feedback |
-| Practice mode: unlimited Undo (button or left arrow), an evaluation bar beside the board, a verdict after each move (good / slip / mistake / blunder), what was right or wrong, a badge on the square you moved to (📖 book, ★ best, 👍 good, ?! / ? / ?? for slips, mistakes and blunders), a 💡 Hint button that draws the best move for the next move (green arrow and move dots), only when you ask (a suggestion only; Undo first to fix an earlier move), a banner on the board when a game ends (confetti if you checkmate), "Watch out" threat warnings; always marked assisted; left arrow is Undo; after a suboptimal move your hanging piece (red) and a missed free piece (green) are marked on the board | Lichess sync, PGN import, Maia-2 opponent |
+| Practice mode: unlimited Undo (button or left arrow), an evaluation bar beside the board, a verdict after each move (good / slip / mistake / blunder), what was right or wrong, a badge on the square you moved to (📖 book, ★ best, 👍 good, ?! / ? / ?? for slips, mistakes and blunders), a 💡 Hint button that draws the best move for the next move (green arrow and move dots), only when you ask (a suggestion only; Undo first to fix an earlier move), a banner on the board when a game ends (confetti if you checkmate), "Watch out" threat warnings; always marked assisted; left arrow is Undo; after a suboptimal move your hanging piece (red) and a missed free piece (green) are marked on the board | Lichess sync, PGN import |
 | Chess.com sync, batch engine analysis, post-game review (up to 3 key moments) | Postgres persistence (games live in memory), sign-in, other users |
 | Review tab: say what you were thinking at a key moment and see what was really on the board (your words saved as written) | Peer benchmark (needs a Lichess games sample) |
 | Detectors `hanging_own` and `missed_free` (versioned), run over a frozen 100-game baseline; a Blind spots page with 10\|0 and 15\|10 side by side | Forks and pins; recency windows and example links on the map |

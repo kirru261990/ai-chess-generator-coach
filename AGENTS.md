@@ -21,7 +21,7 @@ An AI chess coach for recreational players rated 300–1800. It **plays** games,
 | Area | Choice |
 |---|---|
 | Backend | Python 3.12, FastAPI, `python-chess`, pytest; packages via `uv` |
-| Engine | Stockfish binary (path in `STOCKFISH_PATH`); Maia-2 later |
+| Engine | Stockfish binary (path in `STOCKFISH_PATH`); Maia-3 opponent (ADR 0012) |
 | Database | SQLite (stdlib `sqlite3`, `data/coach.sqlite3`) for PRD v2 data, ADR 0006; Postgres later (T30) |
 | Web | TypeScript, Vite + React, `react-chessboard` (MIT); packages via `pnpm` |
 | Coach LLM | Claude Sonnet-class via Anthropic API (`COACH_MODEL`); every call is logged and stops at `MONTHLY_BUDGET_USD` |
