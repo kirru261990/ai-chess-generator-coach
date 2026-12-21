@@ -453,6 +453,7 @@ export default function App() {
 
   return (
     <main className="app play">
+      <h2 className="sr-only">Play</h2>
       {game && (
         <div className="play-layout">
           <div className="board-col">
