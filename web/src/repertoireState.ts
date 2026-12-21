@@ -59,7 +59,7 @@ export interface OpeningCard {
 export function openingCard(o: OpeningRow): OpeningCard {
   const side = o.side === 'white' ? 'You play White' : 'You play Black'
   if (!o.available) {
-    return { title: o.name, side, progress: null, engineNote: null, accuracy: null, note: 'No book built yet. Run the line builder first.', canStart: false }
+    return { title: o.name, side, progress: null, engineNote: null, accuracy: null, note: 'Not ready yet: the lines for this opening have not been prepared.', canStart: false }
   }
   const answered = (o.hits ?? 0) + (o.misses ?? 0)
   const notes = [

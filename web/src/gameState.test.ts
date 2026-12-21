@@ -221,7 +221,7 @@ describe('gameEndBanner', () => {
     gameEndBanner({ outcome: { result, termination }, user_color })
   it('celebrates only when the player delivers mate', () => {
     expect(b('1-0', 'checkmate')).toEqual({ text: 'Checkmate! You win', celebrate: true })
-    expect(b('1-0', 'checkmate', 'black')).toEqual({ text: 'Checkmated', celebrate: false })
+    expect(b('1-0', 'checkmate', 'black')).toEqual({ text: 'Checkmate. You lost', celebrate: false })
   })
   it('shows resignation and draws without confetti', () => {
     expect(b('0-1', 'resignation')).toEqual({ text: 'You resigned', celebrate: false })

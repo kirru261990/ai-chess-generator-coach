@@ -1,3 +1,4 @@
+import HowCounted from './HowCounted'
 import { useCallback, useEffect, useState } from 'react'
 import { Chessboard } from './Board'
 import { api } from './api'
@@ -102,7 +103,7 @@ export default function DrillCycles() {
   return (
     <div className="drill-cycles">
       <h2>Drill cycles</h2>
-      <p className="muted">
+      <p className="lede muted">
         The same {overview?.size ?? 50} drills, again and again, each pass faster. This is Practice: the answer is shown after every move.
         Speed only counts if you keep matching, so slow down if you start guessing.
       </p>
@@ -142,10 +143,10 @@ export default function DrillCycles() {
               <tbody>{rows.map((r) => <CycleLine key={r.number} r={r} />)}</tbody>
             </table>
           )}
-          <p className="muted">
-            Matched means you played a move the engine checked. Another move is not called wrong: the engine did not rule on it.
-            With 50 drills, a few matches either way is noise, not progress.
-          </p>
+          <HowCounted>
+            <p>Matched means you played a move the engine checked. Another move is not called wrong: the engine did not rule on it.</p>
+            <p>With {overview?.size ?? 50} drills, a few matches either way is noise, not progress.</p>
+          </HowCounted>
         </>
       )}
     </div>

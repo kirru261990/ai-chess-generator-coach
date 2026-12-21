@@ -18,10 +18,10 @@ describe('todayStep', () => {
   it('finishes a half-done starting test first', () => {
     const t = todayStep([
       home({ delayed: { waiting: { assessment_id: 4, status: 'pending', due_at: '', available: true }, done: [] } }),
-      home({ mistake_type: 'M2', label: 'Free pieces to take', baseline: { assessment_id: 2, status: 'in_progress' } }),
+      home({ mistake_type: 'M2', label: 'Free pieces missed', baseline: { assessment_id: 2, status: 'in_progress' } }),
     ])
     expect(t.action).toEqual({ kind: 'test', id: 2 })
-    expect(t.text).toContain('Free pieces to take')
+    expect(t.text).toContain('Free pieces missed')
   })
 
   it('puts an open delayed test before practice', () => {

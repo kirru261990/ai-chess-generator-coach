@@ -208,12 +208,12 @@ export function gameEndBanner(game: Pick<GameView, 'outcome' | 'user_color'>): {
   }
   const won = (o.result === '1-0' ? 'white' : 'black') === game.user_color
   if (o.termination === 'checkmate') {
-    return won ? { text: 'Checkmate! You win', celebrate: true } : { text: 'Checkmated', celebrate: false }
+    return won ? { text: 'Checkmate! You win', celebrate: true } : { text: 'Checkmate. You lost', celebrate: false }
   }
   if (o.termination === 'resignation') {
     return { text: won ? 'Opponent resigned' : 'You resigned', celebrate: false }
   }
-  return { text: won ? 'You win' : 'You lose', celebrate: false }
+  return { text: won ? 'You win' : 'You lost', celebrate: false }
 }
 
 export type HintStep = { level: number; kind: string; text: string; from?: string; to?: string; uci?: string }

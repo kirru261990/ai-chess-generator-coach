@@ -19,7 +19,7 @@ describe('startLabel', () => {
 describe('poolShortfall', () => {
   it('shows the counts when the pool is too small', () => {
     expect(poolShortfall(pool)).toBeNull()
-    expect(poolShortfall({ ...pool, mistake_positions: 3, ready: false })).toContain('3 of 16 mistake positions')
+    expect(poolShortfall({ ...pool, mistake_positions: 3, ready: false })).toContain('3 of 16 positions with this mistake')
   })
 })
 

@@ -100,8 +100,8 @@ export function startLabel(t: HomeType): string | null {
 export function poolShortfall(p: PoolStatus): string | null {
   if (p.ready) return null
   return (
-    `Not enough games yet for this mistake type: ${p.mistake_positions} of ${p.needed_mistake_positions} mistake ` +
-    `positions and ${p.clean_positions} of ${p.needed_clean_positions} positions with nothing wrong.`
+    `Not enough of your games yet for a fair test: ${p.mistake_positions} of ${p.needed_mistake_positions} positions with ` +
+    `this mistake and ${p.clean_positions} of ${p.needed_clean_positions} with nothing wrong. New games fill it up.`
   )
 }
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Chessboard } from './Board'
+import HowCounted from './HowCounted'
 import { api } from './api'
 import Practice from './Practice'
 import { practiceLabel } from './practiceState'
@@ -92,10 +93,9 @@ function Home({ onOpen, onStarted, onPractice, onSummary, onTake, onProgress }: 
         <h2>My mistakes</h2>
         <button className="quiet" onClick={onProgress}>My progress</button>
       </div>
-      <p className="note">
-        Test yourself first. Before practising a kind of mistake, take a short test of 5 positions from your own games that you have not seen
-        here before. There is no help and no feedback until you finish. This is your starting point, so later tests can show
-        whether practice helped.
+      <p className="lede">
+        Each mistake type starts with a 5-position test from your own games. No help until you finish: it is your starting point,
+        so later tests can show whether practice helped.
       </p>
       {error && <p className="error">{error}</p>}
       {!types && !error && <p>Loading…</p>}
@@ -106,22 +106,17 @@ function Home({ onOpen, onStarted, onPractice, onSummary, onTake, onProgress }: 
           return (
             <div className="card" key={t.mistake_type}>
               <h3>{t.label}</h3>
-              <p className="what">
-                Positions kept aside for tests: {t.pool.mistake_positions} with this mistake (need{' '}
-                {t.pool.needed_mistake_positions}) and {t.pool.clean_positions} with nothing wrong (need{' '}
-                {t.pool.needed_clean_positions}).
-              </p>
               {short && <p className="note">{short}</p>}
               {t.baseline?.status === 'submitted' && <p className="note">Starting test done.</p>}
               {label && <button className={t.baseline?.status === 'submitted' ? '' : 'primary'} disabled={busy} onClick={() => go(t)}>{label}</button>}
               <hr />
-              <h4>Practise your own mistakes</h4>
+              <h4>Practice <span className="badge">assisted</span></h4>
               <p className="note small">{practiceLabel(t.practice).note}</p>
               {practiceLabel(t.practice).button && (
                 <button disabled={busy} onClick={() => practise(t)}>{practiceLabel(t.practice).button}</button>
               )}
               {t.practice.last_completed !== null && !t.practice.session && (
-                <button onClick={() => onSummary(t.practice.last_completed!)}>See my last practice summary</button>
+                <button onClick={() => onSummary(t.practice.last_completed!)}>See your last practice</button>
               )}
               {(() => {
                 const d = delayedLabel(t.delayed)
@@ -329,12 +324,14 @@ function ResultsPage({ id, onBack }: { id: number; onBack: () => void }) {
         <p className="headline">Both right: {scoreLine(res.scores.combined, res.total, res.chance.combined)}</p>
         {[...scoreNotes(res), leftOutLine(res.left_out_count)].filter((n): n is string => !!n)
           .map((n) => <p key={n} className="note fb-wrong">{n}</p>)}
-        <p className="note small">
-          "Guessing" is how many a random tap and a random legal move would get right on these same positions. Five
-          positions is a small sample: this is a starting point, not a verdict.
-          {res.chance_pending && ' The guessing number for moves takes about a minute to calculate.'}
-          {res.interrupted > 0 && ` ${res.interrupted} position(s) were interrupted (left and resumed).`}
-        </p>
+        <HowCounted>
+          <p>"Guessing" is how many a random tap and a random legal move would get right on these same positions.</p>
+          <p>Five positions is a small sample: this is a starting point, not a verdict.</p>
+          {res.chance_pending && <p>The guessing number for moves takes about a minute to work out.</p>}
+          {res.interrupted > 0 && (
+            <p>{res.interrupted === 1 ? '1 position was' : `${res.interrupted} positions were`} left part-way and finished later.</p>
+          )}
+        </HowCounted>
       </div>
       {res.items.map((it) => <ResultCard key={it.number} item={it} />)}
     </div>
@@ -355,7 +352,7 @@ function ResultCard({ item }: { item: ResultItem }) {
   ]
   return (
     <div className={`feedback ${item.left_out ? 'slip' : item.correct ? 'good' : 'mistake'}`}>
-      <p><strong>Position {item.number}</strong>{item.seconds !== null && ` · ${item.seconds} s`}{item.interrupted && ' · interrupted'}</p>
+      <p><strong>Position {item.number}</strong>{item.seconds !== null && ` · ${item.seconds} s`}{item.interrupted && ' · finished later'}</p>
       <div className="moment-board">
         <Chessboard options={{ position: item.fen, boardOrientation: item.side_to_move, allowDragging: false, squareStyles: styles,
           arrows, id: `result-${item.number}` }} />

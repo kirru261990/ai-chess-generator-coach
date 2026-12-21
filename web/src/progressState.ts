@@ -203,7 +203,7 @@ function rateWords(w: RealWindow, mtype: 'M1' | 'M2'): string {
 
 /** One window as lines: the rate, then every denominator, then what was left out (abstentions are in neither number). */
 export function realWindowLines(w: RealWindow, mtype: 'M1' | 'M2'): string[] {
-  const what = mtype === 'M1' ? `${w.events} mistakes in ${w.denominator} player moves` : `${w.events} missed of ${w.denominator} free captures available`
+  const what = mtype === 'M1' ? `${w.events} in ${w.denominator} of your moves` : `${w.events} missed of ${w.denominator} free pieces you could take`
   const lines = [`${rateWords(w, mtype)}`, `${what}; ${w.games} game${w.games === 1 ? '' : 's'}.`]
   if (w.uncertain > 0) lines.push(`${w.uncertain} move(s) left out because the check was not certain.`)
   if (w.missing_games > 0) lines.push(`${w.missing_games} game(s) not checked yet.`)

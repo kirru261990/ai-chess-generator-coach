@@ -149,7 +149,7 @@ export default function GameBoard({ initial, backend, enlarge }: { initial: Game
   )
 
   const end = gameEndBanner(game)
-  const status = busy ?? (game.outcome ? `Game over: ${game.outcome.result} (${game.outcome.termination.replace(/_/g, ' ')})` : myTurn ? 'Your move' : 'Stockfish to move')
+  const status = busy ?? (game.outcome ? `Game over. ${gameEndBanner(game)?.text ?? ''}` : myTurn ? 'Your move' : 'Stockfish to move')
   const nextLevel = (shownHint?.level ?? 0) + 1
 
   return (

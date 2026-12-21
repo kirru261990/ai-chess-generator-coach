@@ -1,3 +1,4 @@
+import HowCounted from './HowCounted'
 import { useEffect, useState } from 'react'
 import Rank from './Rank'
 import { biggestLossZone, emptyText, leftOutText, searchText, zoneRows, type LossMap as LossMapData } from './lossMapState'
@@ -15,7 +16,7 @@ export default function LossMap() {
         if (!res.ok) throw new Error(body.message ?? `Request failed (${res.status})`)
         setData(body as LossMapData)
       })
-      .catch((e: Error) => setError(e.message || 'Cannot reach the API. Is the backend running on port 8000?'))
+      .catch((e: Error) => setError(e.message || 'Cannot reach the coach. Check that it is running, then reload the page.'))
   }, [])
 
   if (error)
@@ -44,13 +45,12 @@ export default function LossMap() {
           <Rank n={ahead.wins} of={ahead.games} />
         </div>
       )}
-      <p className="note">
-        Each of your {data.sorted} games, sorted by who stood better after Black&apos;s {data.zone_ply / 2}th move (half a pawn
-        or more counts as ahead or behind), with how it ended.
+      <p className="lede">
+        Your {data.sorted} games, sorted by who was better after move {data.zone_ply / 2}, and how each one ended.
         {biggest && (
           <>
             {' '}
-            The largest share of your sorted losses starts <strong>{biggest}</strong>.
+            More of your losses start <strong>{biggest}</strong> than anywhere else.
           </>
         )}
       </p>
@@ -74,10 +74,12 @@ export default function LossMap() {
         </article>
       ))}
       {leftOut && <p className="note">{leftOut}</p>}
-      <p className="note">
-        This is a quick check ({searchText(data.searches)}), so a position close to the half-pawn line can land in either zone. Practice does
-        not change these numbers.
-      </p>
+      <HowCounted>
+        <p>After move {data.zone_ply / 2}, being half a pawn or more better counts as ahead, and half a pawn or more worse counts as behind.</p>
+        <p>The check is quick, so a position close to that line can land on either side.</p>
+        <p>Only games you played count: practice does not change these numbers.</p>
+        <p>Check used: {searchText(data.searches)}.</p>
+      </HowCounted>
     </section>
   )
 }

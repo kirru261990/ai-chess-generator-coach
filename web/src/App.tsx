@@ -36,6 +36,7 @@ const API = import.meta.env.VITE_API_URL ?? 'http://localhost:8000'
 // Show its reply no sooner than this after the player's move.
 const ENGINE_MIN_REPLY_MS = 1000
 const LEVELS = Array.from({ length: 10 }, (_, i) => i + 1)
+const levelName = (n: number) => (n === 1 ? '1 (easiest)' : n === LEVELS.length ? `${n} (hardest)` : String(n))
 const MAIA_ELOS = [600, 700, 800, 900, 1000, 1100, 1200, 1400, 1600, 1800, 2000]
 
 const HINT_STEPS = ['Think', 'Idea', 'Piece', 'Why', 'Move'] // one per server step (spec D4)
@@ -89,7 +90,7 @@ export default function App() {
       setError(null)
       return data as GameView
     } catch {
-      setError('Cannot reach the API. Is the backend running on port 8000?')
+      setError('Cannot reach the coach. Check that it is running, then reload the page.')
       return null
     }
   }, [])
@@ -388,7 +389,7 @@ export default function App() {
   const status = !game
     ? ''
     : game.outcome
-      ? `Game over: ${game.outcome.result} (${game.outcome.termination})`
+      ? `Game over. ${mate?.text ?? ''}`
       : engineToMove
         ? `${opponentLabel(game)} is thinking…`
         : 'Your move'
@@ -415,13 +416,13 @@ export default function App() {
             Opponent{' '}
             <select disabled={probing} value={opponent} onChange={(e) => setOpponent(e.target.value as 'stockfish' | 'maia3')}>
               <option value="stockfish">Stockfish</option>
-              <option value="maia3">Maia-3 (human-like)</option>
+              <option value="maia3">Maia-3 (plays like a person)</option>
             </select>
           </label>
         )}
         {opponent === 'maia3' && maia ? (
           <label>
-            Rating{' '}
+            Plays like{' '}
             <select disabled={probing} value={elo} onChange={(e) => setElo(Number(e.target.value))}>
               {MAIA_ELOS.filter((n) => n >= maia.min_elo && n <= maia.max_elo).map((n) => (
                 <option key={n} value={n}>
@@ -436,7 +437,7 @@ export default function App() {
             <select disabled={probing} value={level} onChange={(e) => setLevel(Number(e.target.value))}>
               {LEVELS.map((n) => (
                 <option key={n} value={n}>
-                  {n}
+                  {levelName(n)}
                 </option>
               ))}
             </select>
@@ -487,7 +488,11 @@ export default function App() {
           <aside className="side-col">
           <p className="status-line">
             <strong>{status}</strong> · {game.mode === 'play' ? 'Play' : 'Practice'}
-            {game.assisted && <span className="badge"> assisted</span>}
+            {game.assisted && (
+              <span className="badge" title={game.mode === 'play' ? 'Help was used in this game, so it does not count as a test' : 'Hints and feedback are on'}>
+                assisted
+              </span>
+            )}
           </p>
           {canHint && (
             <section className="hint-card" aria-live="polite">
@@ -570,7 +575,7 @@ export default function App() {
               Resign
             </button>
             <a href={`${API}/games/${game.id}/pgn`} download={`game-${game.id.slice(0, 8)}.pgn`}>
-              Download PGN
+              Download this game (PGN)
             </a>
           </div>
           </aside>

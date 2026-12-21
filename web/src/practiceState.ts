@@ -224,14 +224,14 @@ export function summaryLines(s: PracticeSummary): string[] {
 
 /** What the home card says about practice. */
 export function practiceLabel(p: PracticeStatus): { button: string | null; note: string } {
-  if (!p.unlocked) return { button: null, note: 'Take the starting test first. Practice unlocks after it.' }
+  if (!p.unlocked) return { button: null, note: 'Opens after your starting test.' }
   if (p.session) {
-    return { button: `Continue practice (${p.session.done} of ${p.session.total} done)`, note: 'Practice is assisted: hints and feedback are on.' }
+    return { button: `Continue practice (${p.session.done} of ${p.session.total} done)`, note: 'Hints and feedback are on.' }
   }
   const left = p.positions.unseen + p.positions.to_repeat
-  if (left < 3) return { button: null, note: `Not enough practice positions left (${left}; at least 3 are needed).` }
+  if (left < 3) return { button: null, note: `Only ${left} practice ${left === 1 ? 'position is' : 'positions are'} left; a session needs 3. New games add more.` }
   return {
     button: 'Start practice',
-    note: `${p.positions.unseen} new and ${p.positions.to_repeat} to repeat. Practice is assisted: hints and feedback are on.`,
+    note: `${p.positions.unseen} new, ${p.positions.to_repeat} to repeat. Hints and feedback are on.`,
   }
 }

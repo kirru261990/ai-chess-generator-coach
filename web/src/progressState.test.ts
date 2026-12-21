@@ -105,18 +105,18 @@ describe('real-game rates (Step 4b)', () => {
   it('shows the rate with every denominator and the left-out moves', () => {
     const lines = realWindowLines(win(), 'M1')
     expect(lines[0]).toBe('5.0 per 100 moves (range 3.7 to 6.7)')
-    expect(lines[1]).toBe('42 mistakes in 840 player moves; 30 games.')
+    expect(lines[1]).toBe('42 in 840 of your moves; 30 games.')
     expect(lines).toContain('5 move(s) left out because the check was not certain.')
     expect(realWindowLines(win({ games: 1, uncertain: 0, missing_games: 2 }), 'M1').join(' ')).toContain('2 game(s) not checked yet')
   })
   it('renders a window with nothing countable without a rate', () => {
     const empty = win({ denominator: 0, events: 0, rate: null, interval: null, uncertain: 0, skipped: 0, player_moves: 0 })
-    expect(realWindowLines(empty, 'M1')).toEqual(['no rate yet', '0 mistakes in 0 player moves; 30 games.'])
+    expect(realWindowLines(empty, 'M1')).toEqual(['no rate yet', '0 in 0 of your moves; 30 games.'])
   })
   it('words an M2 window as a share of the chances', () => {
     const lines = realWindowLines(win({ events: 3, denominator: 12, rate: 0.25, interval: [0.09, 0.53] }), 'M2')
     expect(lines[0]).toBe('25% missed (range 9% to 53%)')
-    expect(lines[1]).toBe('3 missed of 12 free captures available; 30 games.')
+    expect(lines[1]).toBe('3 missed of 12 free pieces you could take; 30 games.')
     expect(realWindowLines(win({ rate: null, interval: null, denominator: 0, events: 0 }), 'M2')[0]).toBe('no rate yet')
   })
   it('says Not enough data yet below the floor, and never calls a result proof', () => {

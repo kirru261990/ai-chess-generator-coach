@@ -49,7 +49,7 @@ NO_THREAT = "none"
 DUE_HOURS = 72  # PRD §7.2
 QUESTION_VERSION = "2"  # the recognition wording; schema v6 records it on each assessment
 
-LABELS = {"M1": "Pieces left in danger", "M2": "Free pieces to take"}
+LABELS = {"M1": "Pieces left in danger", "M2": "Free pieces missed"}
 CUES = {
     "M1": "This test is about pieces left in danger. Each position has two steps. Step 1 is a question: tap one of YOUR "
           "pieces that the other side can win, or choose \"No immediate threat\". It is not a move yet. Step 2 is your move. "
