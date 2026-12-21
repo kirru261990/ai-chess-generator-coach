@@ -43,7 +43,7 @@
 .usage.stop { color: var(--danger); font-weight: 600; }
 .board-row { display: flex; gap: 8px; align-items: stretch; max-width: 560px; margin: 0 auto; }
 .board-row .board { flex: 1; min-width: 0; margin: 0; }
-.evalbar { position: relative; width: 22px; flex: none; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; background: #403d39; }
+.evalbar { position: relative; width: 30px; flex: none; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; background: #403d39; }
 .evalbar.pending { opacity: 0.5; }
 .evalbar-white { background: #f0f0f0; transition: height 0.4s ease; }
 .evalbar-black { background: #403d39; transition: height 0.4s ease; }
@@ -226,3 +226,17 @@
 
 /* The one plain sentence under a page title: what this page is for. */
 .lede { max-width: 62ch; margin: 4px 0 16px; }
+
+/* Play: the board leads; the next game's settings wait at the foot of the side column (step 4). */
+.setup { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.setup h3 { margin: 0; font: 800 15px/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-h); }
+.setup-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px 12px; width: 100%; }
+.setup-fields label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85em; color: var(--text); }
+.setup-fields select { width: 100%; min-height: 36px; }
+.app.play > .setup { max-width: 560px; margin: 0 auto; }
+@media (max-width: 860px) {
+  .app.play { padding: 12px 12px 24px; }
+  .side-col .controls { gap: 8px; }
+}
+.status-line .badge { margin-left: 8px; vertical-align: 2px; }
+.status-sub { display: block; font-size: 0.85em; color: var(--text); margin-top: 2px; }

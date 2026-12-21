@@ -391,12 +391,13 @@ export default function App() {
     : game.outcome
       ? `Game over. ${mate?.text ?? ''}`
       : engineToMove
-        ? `${opponentLabel(game)} is thinking…`
+        ? 'Thinking…'
         : 'Your move'
 
-  return (
-    <main className="app">
-      <div className="controls">
+  const setup = (
+    <section className="setup" aria-labelledby="setup-title">
+      <h3 id="setup-title">New game</h3>
+      <div className="setup-fields">
         <label>
           Play as{' '}
           <select disabled={probing} value={color} onChange={(e) => setColor(e.target.value as 'white' | 'black')}>
@@ -443,10 +444,15 @@ export default function App() {
             </select>
           </label>
         )}
-        <button onClick={() => void newGame()} disabled={busy || probing}>
-          New game
-        </button>
       </div>
+      <button className={game?.outcome ? 'primary' : ''} onClick={() => void newGame()} disabled={busy || probing}>
+        Start new game
+      </button>
+    </section>
+  )
+
+  return (
+    <main className="app play">
       {game && (
         <div className="play-layout">
           <div className="board-col">
@@ -487,12 +493,15 @@ export default function App() {
           </div>
           <aside className="side-col">
           <p className="status-line">
-            <strong>{status}</strong> · {game.mode === 'play' ? 'Play' : 'Practice'}
+            <strong>{status}</strong>
             {game.assisted && (
               <span className="badge" title={game.mode === 'play' ? 'Help was used in this game, so it does not count as a test' : 'Hints and feedback are on'}>
                 assisted
               </span>
             )}
+            <span className="status-sub">
+              {game.mode === 'play' ? 'Play' : 'Practice'} against {hasEngineOpponent(game) ? opponentLabel(game) : 'yourself'}
+            </span>
           </p>
           {canHint && (
             <section className="hint-card" aria-live="polite">
@@ -578,9 +587,11 @@ export default function App() {
               Download this game (PGN)
             </a>
           </div>
+          {setup}
           </aside>
         </div>
       )}
+      {!game && setup}
       {error && (
         <p role="alert" className="error">
           {error}{' '}
