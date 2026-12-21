@@ -40,7 +40,7 @@ describe('openingCard', () => {
   it('says the book is missing, and cannot be started, when it has not been built', () => {
     const c = openingCard({ key: 'kings_indian', name: "King's Indian Defence", side: 'black', available: false })
     expect(c.canStart).toBe(false)
-    expect(c.note).toBe('No book built yet. Run the line builder first.')
+    expect(c.note).toBe('Not ready yet: the lines for this opening have not been prepared.')
   })
 
   it('warns when the moves have not been checked by the engine', () => {

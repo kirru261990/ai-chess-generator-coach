@@ -211,7 +211,7 @@ def test_status_progress_and_locked_types(conn):
     for _ in range(6):
         s.position("M1", pool="PRACTICE", fen=M1_PRACTICE_FEN.format(n=s.n + 2), override=M1_PRACTICE)
     text = T.practice_status(conn)
-    assert "locked" in text and "Pieces left in danger" in text and "Free pieces to take" in text
+    assert "locked" in text and "Pieces left in danger" in text and "Free pieces missed" in text
     assert T.practice_start(conn, "pieces_in_danger").startswith("I could not do that")
     assert "Starting test: not done yet" in T.progress(conn)
 

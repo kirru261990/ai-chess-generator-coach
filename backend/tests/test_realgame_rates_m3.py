@@ -201,7 +201,7 @@ def test_m3_rate_is_missed_over_threats_faced_with_summed_details(conn):
         RR.store_game(conn, g, m3_result(counted=10, events=2, uncertain=1), CFG.id)
     data = RR.rates(conn, ("M3",))
     t = data["types"][0]
-    assert (t["mistake_type"], t["unit"], t["label"]) == ("M3", "of threats faced", "Threats you did not answer")
+    assert (t["mistake_type"], t["unit"], t["label"]) == ("M3", "of threats faced", "Threats missed")
     assert data["m3_min_ply"] == 4
     tc = t["time_controls"][0]
     b, a = tc["baseline"], tc["post"]

@@ -127,6 +127,8 @@ _Avoid_: "scenario", "handicap game"
 
 **Mistake types M1 and M2**:
 M1 is hanging a piece of your own; M2 is missing a free piece the opponent left. M3 (missed threat) is off until it passes a hand-check.
+On every screen a player sees, each type has one fixed name (2026-12-21): M1 **Pieces left in danger**, M2 **Free pieces missed**, M3 **Threats missed**. The backend labels (`assessment.LABELS`, `realgame_rates.TYPE_LABELS`) and the Blind spots cards use the same words.
+_Avoid_ on screen: "hanging piece", "missed free capture", "Free pieces to take", "M1/M2/M3".
 
 **Hand-check**:
 A person answers Yes / No / Can't tell on a sample of positions, with a pass gate set before looking.

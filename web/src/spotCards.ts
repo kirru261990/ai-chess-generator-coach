@@ -58,7 +58,7 @@ export function cards(tc: TimeControlResult): Card[] {
     const r = free.missed_of_available
     out.push({
       key: 'missed_free',
-      title: 'Missing free pieces',
+      title: 'Free pieces missed',
       what: 'A piece of theirs was there to take for nothing, and you did not take it.',
       headline: r
         ? `You missed it ${r.k} of ${r.n} times (${pct(r.rate)})`
@@ -73,7 +73,7 @@ export function cards(tc: TimeControlResult): Card[] {
     const r = hang.missed_per_100_moves
     out.push({
       key: 'hanging_own',
-      title: 'Leaving your own pieces to be taken',
+      title: 'Pieces left in danger',
       what: 'You moved and left one of your pieces for the opponent to win.',
       headline: r
         ? `About ${per100(r.rate)} times in every 100 of your moves (${r.k} times in ${r.n} moves)`

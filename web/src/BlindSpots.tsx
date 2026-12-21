@@ -1,3 +1,4 @@
+import HowCounted from './HowCounted'
 import { useEffect, useState } from 'react'
 import { cards, engineText, type BlindSpotsResponse } from './spotCards'
 
@@ -14,7 +15,7 @@ export default function BlindSpots() {
         if (!res.ok) throw new Error(body.message ?? `Request failed (${res.status})`)
         setData(body as BlindSpotsResponse)
       })
-      .catch((e: Error) => setError(e.message || 'Cannot reach the API. Is the backend running on port 8000?'))
+      .catch((e: Error) => setError(e.message || 'Cannot reach the coach. Check that it is running, then reload the page.'))
   }, [])
 
   if (error)
@@ -29,10 +30,7 @@ export default function BlindSpots() {
   return (
     <section className="spots">
       <h2>Blind spots</h2>
-      <p className="note">
-        What happened in your 100 baseline games (the last 100 before coaching started), one list for each time
-        control. They are never mixed together.
-      </p>
+      <p className="lede">Your last 100 games before coaching started, with one list for each time control.</p>
       <div className="columns">
         {entries.map(([name, tc]) => (
           <div key={name} className="column">
@@ -58,11 +56,12 @@ export default function BlindSpots() {
           </div>
         ))}
       </div>
-      <p className="note small">
-        Found by a quick engine check ({engineText(data.results.engine)}), so it can miss things; real totals may be
-        higher. "Likely between" is a rough range, not a promise. These numbers are frozen and will not change.
-        Results id: {data.results_sha256.slice(0, 12)}…
-      </p>
+      <HowCounted>
+        <p>A quick engine check found these, so it can miss some: the real totals may be higher.</p>
+        <p>"Likely between" is a rough range, not a promise. Time controls are never mixed.</p>
+        <p>These numbers are frozen: they are your starting point and will not change.</p>
+        <p>Check used: {engineText(data.results.engine)}. Results {data.results_sha256.slice(0, 12)}.</p>
+      </HowCounted>
     </section>
   )
 }

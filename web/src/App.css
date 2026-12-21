@@ -207,3 +207,22 @@
   .rank { grid-template-columns: repeat(8, 1fr); max-width: 320px; }
   .rank i { height: auto; aspect-ratio: 1; }
 }
+
+/* "How this is counted": the caveats behind a result, one tap away. */
+.how-counted { margin: 12px 0; }
+.how-counted summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85em;
+  color: var(--green-ink);
+  width: fit-content;
+}
+.how-counted summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.how-counted > .note { margin-top: 6px; max-width: 70ch; }
+.how-counted > .note p { margin: 0 0 6px; }
+
+/* The one plain sentence under a page title: what this page is for. */
+.lede { max-width: 62ch; margin: 4px 0 16px; }
