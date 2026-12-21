@@ -8,7 +8,7 @@ Update this at the end of every session (any agent, any machine). Newest entry o
 
 1. `cd ~/Projects/ai-chess-generator-coach`. Read `AGENTS.md`, this file, then `REVIEW.md`. Spec: `docs/spec.md` (v0.4, with the Practice changes in `docs/decisions/0005-practice-assistance.md`). Decisions: `docs/decisions/`.
 2. `git checkout main && git pull`. **`main` holds everything the owner practises with**; check `gh pr list` for anything open (the docs PR `docs/handoff-51-53` may still be waiting for the owner to say merge).
-3. Check the machine: `cd backend && uv sync && uv run pytest -q && uv run ruff check .` (**850 passed, 1 skipped** on 2026-10-15; run it alone, overlapping `uv run` jobs queue behind each other). `cd ../web && pnpm install && pnpm test && pnpm exec tsc -b` (**81 tests**; `oxlint` has 4 known warnings in `App.tsx`).
+3. Check the machine: `cd backend && uv sync && uv run pytest -q && uv run ruff check .` (**1372 passed, 1 skipped** on 2026-12-21; run it alone, overlapping `uv run` jobs queue behind each other). `cd ../web && pnpm install && pnpm test && pnpm exec tsc -b` (**214 tests**; `oxlint` has 3 known warnings in `App.tsx`).
 4. Ask the owner what to do first (see "Next up" and "Decisions waiting on the owner"), take one task per branch `feat/<name>` or `fix/<name>`, one PR each. **Do not switch branches in the folder the owner's dev server serves while they practise**: use `git worktree add`.
 
 ## Current state
@@ -71,6 +71,16 @@ Update this at the end of every session (any agent, any machine). Newest entry o
 ---
 
 ## Log
+
+### 2026-12-21 (build) · Claude Code: redesign steps 3 to 5 and DESIGN.md (PRs 135, 136, 137, stacked; merge in that order)
+
+- **Step 3, plain words (`feat/plain-words`, PR 135):** one name per mistake type everywhere a player reads it: **Pieces left in danger / Free pieces missed / Threats missed** (backend `LABELS` and `TYPE_LABELS`, Blind spots, Progress, `GLOSSARY.md`). Developer text removed from the front (pool counts, "Run the line builder first", "port 8000", engine depth, results id). Caveats moved into a shared `HowCounted` fold ("How this is counted") on test results, Blind spots, Where you lose, Progress and Drill cycles; nothing deleted. Play: levels say easiest/hardest; game over reads "Checkmate. You lost" (also on the chat board).
+- **Step 4, Play layout (`feat/play-layout`, PR 136):** the settings row above the board became a **New game** panel at the foot of the side column; the board leads at every width. At 375 px Play was 432 px wide; now no page is wider than the screen (all eight checked). Eval bar 30 px so "+0.3" is not clipped. **Mistake, reported on the PR:** the first push broke `appGuards.test.ts` (it read the old row); my check printed only timing lines so I missed it. Fixed in the next commit, same guard.
+- **Step 5, contrast (`feat/contrast`, PR 137):** text-contrast audit of every visible text on all eight pages in light and dark at 1280 px: one failure, the spend warning in dark (3.7:1), fixed with a `--warn` token. Play got a screen-reader h2 (heading order). States that need a live answer (feedback after a move, results) were not reached by the audit; they use the same tokens.
+- **DESIGN.md** rewritten for the Magazine Cover system from the live tokens (owner chose "refresh"); `.impeccable/design.json` regenerated.
+- **Tests:** web 214 passed, tsc clean, oxlint 3 known warnings; backend 1372 passed, 1 skipped, ruff clean.
+- **Not done:** board squares still have no accessible names (critique, persona Sam); the API seen on 5174 ran from `main`, so "Free pieces missed" from the backend shows only after merge. The owner has not reviewed steps 3 to 5 yet.
+- **Next:** owner reviews on 5174 (`ai-chess-coach-visual` worktree, branch `feat/contrast` holds all three steps), then merge 135, 136, 137 in order. Then the Middlegame Lab decisions (branch `claude/lucid-hamilton-3fe8c7`, ADR 0024, not yet a PR).
 
 ### 2026-11-17 (build) · second Mac · Claude Code: navigation and Today, step 2 of the redesign (branch `feat/nav-today`)
 
