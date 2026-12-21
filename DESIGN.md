@@ -1,279 +1,279 @@
 ---
 name: AI Chess Coach
-description: A patient, encouraging chess coach where the board leads and every colour carries meaning.
+description: A chess-magazine cover for one player's own mistakes. One result per screen, the board leads, every number carries its denominator.
 colors:
-  action-green: "#3caa5a"
-  ink: "#08060d"
-  slate-text: "#6b6375"
-  paper: "#ffffff"
-  hairline: "#e5e4e7"
-  parchment: "#f4f3ec"
-  night: "#16171d"
-  night-surface: "#1f2028"
-  night-hairline: "#2e303a"
-  night-text: "#9ca3af"
-  night-ink: "#f3f4f6"
-  hint-gold: "#e0b030"
-  hint-cream: "#fff3c4"
-  hint-ink: "#3a2e00"
+  bottle-green: "#0e4d3a"
+  masthead-text: "#d3e6dd"
+  green-soft: "#e3eee9"
+  tangerine: "#f26a21"
+  tangerine-hover: "#ff7d36"
+  on-tangerine: "#141414"
+  mustard: "#f2b705"
+  mustard-soft: "#fdf1c9"
+  mustard-ink: "#4a3600"
+  ink: "#141414"
+  text: "#4a5550"
+  ground: "#f6f7f4"
+  panel: "#ffffff"
+  hairline: "#dfe3dd"
+  code-bg: "#eef1ec"
+  danger: "#b8321f"
+  warn: "#8a5c00"
+  night-ground: "#121614"
+  night-panel: "#1a201d"
+  night-hairline: "#2c3531"
+  night-text: "#a9b5af"
+  night-ink: "#f2f4f1"
+  night-green-ink: "#7cc9a8"
+  night-green-soft: "#1d3a30"
+  night-mustard-soft: "#3a3112"
+  night-mustard-ink: "#f6d77a"
+  night-danger: "#ff8a75"
+  night-warn: "#f2c14e"
+  board-light: "#e9eedf"
+  board-dark: "#5e8a72"
   verdict-best: "#3a9d5d"
   verdict-good: "#7fae52"
   verdict-book: "#a1744f"
   verdict-slip: "#d8b13a"
   verdict-mistake: "#e58f2a"
   verdict-blunder: "#ca3431"
-  error-red: "#c0392b"
-  right-green: "#2a7a40"
-  wrong-red: "#b03a2e"
   threat-red: "#d9534f"
-  established-bg: "#d6f0dc"
-  established-ink: "#1c5a2a"
-  tentative-bg: "#f5e6b8"
-  tentative-ink: "#6b4e00"
-  board-dark: "#403d39"
-  board-light: "#f0f0f0"
-  answer-blue: "rgba(80, 140, 230, 0.85)"
-  select-yellow: "rgba(255, 215, 0, 0.55)"
+  eval-dark: "#403d39"
+  eval-light: "#f0f0f0"
 typography:
   display:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "56px"
-    fontWeight: 500
-    lineHeight: 1.45
-    letterSpacing: "-1.68px"
-  headline:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "24px"
-    fontWeight: 500
-    lineHeight: 1.18
-    letterSpacing: "-0.24px"
+    fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "34px"
+    fontWeight: 800
+    lineHeight: 1.05
+    letterSpacing: "0.01em"
+  cover-figure:
+    fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "88px"
+    fontWeight: 800
+    lineHeight: 0.9
+    letterSpacing: "-0.01em"
+  wordmark:
+    fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "30px"
+    fontWeight: 800
+    lineHeight: 1
+  label:
+    fontFamily: "'Barlow Condensed', 'Arial Narrow', sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "0.04em"
   title:
     fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1em"
-    fontWeight: 600
+    fontSize: "1.1em"
+    fontWeight: 650
   body:
     fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "18px"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.45
-    letterSpacing: "0.18px"
-  label:
-    fontFamily: "system-ui, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "0.75em"
-    fontWeight: 400
+    lineHeight: 1.5
   notation:
     fontFamily: "ui-monospace, Consolas, monospace"
     fontWeight: 700
 rounded:
   xs: "4px"
-  sm: "6px"
-  md: "8px"
-  lg: "10px"
-  pill: "14px"
+  sm: "8px"
+  md: "10px"
+  pill: "999px"
 spacing:
   xxs: "4px"
-  xs: "6px"
-  sm: "8px"
-  md: "12px"
+  xs: "8px"
+  sm: "10px"
+  md: "14px"
   lg: "16px"
   xl: "20px"
+  xxl: "32px"
 components:
   button-primary:
-    backgroundColor: "{colors.action-green}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.md}"
-    padding: "8px 14px"
-  button-toggle-on:
-    backgroundColor: "{colors.hint-cream}"
-    textColor: "{colors.board-dark}"
-    rounded: "{rounded.sm}"
-  card:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.md}"
-    padding: "12px 14px"
-  hint-card:
-    backgroundColor: "{colors.paper}"
-    rounded: "{rounded.lg}"
-    padding: "10px 12px"
-  chip:
-    backgroundColor: "{colors.parchment}"
-    textColor: "{colors.slate-text}"
+    backgroundColor: "{colors.tangerine}"
+    textColor: "{colors.on-tangerine}"
     typography: "{typography.label}"
-    rounded: "{rounded.lg}"
-    padding: "2px 8px"
+    rounded: "{rounded.sm}"
+    padding: "8px 16px"
+  button-primary-hover:
+    backgroundColor: "{colors.tangerine-hover}"
+  button-secondary:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.bottle-green}"
+    typography: "{typography.label}"
+    rounded: "{rounded.sm}"
+    padding: "8px 16px"
+  button-secondary-hover:
+    backgroundColor: "{colors.green-soft}"
+  masthead:
+    backgroundColor: "{colors.bottle-green}"
+    textColor: "{colors.masthead-text}"
+    height: "64px"
+  today-band:
+    backgroundColor: "{colors.mustard-soft}"
+    textColor: "{colors.ink}"
+    padding: "10px 32px"
+  card:
+    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.md}"
+    padding: "16px 18px"
+  badge-assisted:
+    backgroundColor: "{colors.mustard-soft}"
+    textColor: "{colors.mustard-ink}"
+    rounded: "{rounded.pill}"
   chip-established:
-    backgroundColor: "{colors.established-bg}"
-    textColor: "{colors.established-ink}"
-    rounded: "{rounded.lg}"
-    padding: "2px 8px"
+    backgroundColor: "{colors.green-soft}"
+    textColor: "{colors.bottle-green}"
+    rounded: "{rounded.pill}"
   chip-tentative:
-    backgroundColor: "{colors.tentative-bg}"
-    textColor: "{colors.tentative-ink}"
-    rounded: "{rounded.lg}"
-    padding: "2px 8px"
+    backgroundColor: "{colors.mustard-soft}"
+    textColor: "{colors.mustard-ink}"
+    rounded: "{rounded.pill}"
   move-badge-best:
     backgroundColor: "{colors.verdict-best}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.panel}"
     size: "22px"
   move-badge-blunder:
     backgroundColor: "{colors.verdict-blunder}"
-    textColor: "{colors.paper}"
+    textColor: "{colors.panel}"
     size: "22px"
   eval-bar:
-    backgroundColor: "{colors.board-dark}"
+    backgroundColor: "{colors.eval-dark}"
     rounded: "{rounded.xs}"
-    width: "22px"
+    width: "30px"
 ---
 
 # Design System: AI Chess Coach
 
 ## Overview
 
-**Creative North Star: "The Patient Coach"**
+**Creative North Star: "The Magazine Cover"** (chosen 2026-11-17; direction contract in `.impeccable/surfaces/web-src.md`)
 
-The coach sits beside the player, not above them. The board is the largest thing on every screen, and everything else waits beside it: the verdict, the threat warning, the hint ladder, the coach's explanation. Nothing shouts. When the player gets something wrong, the screen says so plainly, with the cost and the reason, and then offers the next step. When the player gets something right, the screen is warm about it: a green badge, a short "right" line, and on a real checkmate, confetti.
+Each screen is set like a 1960s–70s chess-magazine cover: one result in big condensed capitals, one action in tangerine, and everything else stepping back. The player always sees where they are (masthead and tabs), the one thing to do next (the mustard Today band), and their key number with its denominator. Method notes, engine settings and version ids wait one tap away under "How this is counted".
 
-The surfaces are quiet so the colour can mean something. White paper, hairline borders and slate text carry the structure. Colour appears where it explains a chess fact: the verdict of a move, a piece in danger, a free piece missed, the next hint. The mood is warm and encouraging without becoming a game show. Celebration is earned and brief; it never replaces the explanation.
-
-Density is medium. One task per screen, the board on the left, the things you act on in a column beside it, so the player never scrolls away from the position to read feedback.
+The app is a tool used on a laptop after work, so it is Operate mode: familiar controls, quick to scan, no decoration that does not carry a chess fact. The brand shows in a few precise places: the bottle-green masthead and board, the condensed display face, and rates drawn as a rank of eight board squares.
 
 **Key Characteristics:**
-- The board leads; supporting panels sit beside it, not below it.
-- Flat paper surfaces with hairline borders; no shadow-based depth.
-- Colour is reserved for meaning: verdicts, danger, help and action.
-- One action accent: Action Green.
-- Warm, brief celebration for real success; honest, specific feedback for mistakes.
-- System fonts throughout; monospace only for move notation.
+- One dominant region per screen: the board on Play and Practice, a cover figure elsewhere.
+- One primary action per screen, in tangerine.
+- Mustard means "next" or "help": the Today band, the hint stepper, the `assisted` badge.
+- Play and Practice are two hard sides: help appears only in Practice (ADR 0005).
+- One fixed name per mistake type: Pieces left in danger, Free pieces missed, Threats missed (`GLOSSARY.md`).
+- Flat panels with hairlines; no shadows except the move badge.
 
 ## Colors
 
-A calm paper-and-ink base with a fixed chess-verdict palette and a single green action accent.
+All colours are CSS custom properties in `web/src/index.css`, with a dark set under `prefers-color-scheme: dark`. Pages use the tokens, never raw hex, except the fixed chess palettes below.
 
 ### Primary
-- **Action Green** (#3caa5a): the one accent. The primary button ("Submit", "Next"), the "good" feedback stripe and success states. It also replaces the leftover template purple on the active tab underline (see Do's and Don'ts).
+- **Bottle Green** (#0e4d3a; text role `--green-ink`, #7cc9a8 in dark): the masthead, secondary button text and borders, links, the cover figure, the rank squares, and "right" feedback lines.
+- **Tangerine** (#f26a21, hover #ff7d36, text #141414): the one primary action per screen. Never a second tangerine button beside it.
 
 ### Secondary
-- **Hint Gold** (#e0b030) with **Hint Cream** (#fff3c4) and **Hint Ink** (#3a2e00): everything that is help. The active hint toggle, the completed and next steps of the hint stepper, a pressed "Why?" button. Gold means "the coach is helping you now".
-
-### Tertiary
-- **Answer Blue** (rgba(80, 140, 230, 0.85)): the player's own answer in tests and practice: the arrow of the move they chose, the square they tapped. Blue means "this is what you said", kept apart from the verdict colours that judge it.
+- **Mustard** (#f2b705) with **Mustard Soft** (#fdf1c9) and **Mustard Ink** (#4a3600): the Today band, the wordmark's "COACH", the focus ring, selection, the hint stepper, and the `assisted` badge. Mustard says "next" or "help".
 
 ### Neutral
-- **Ink** (#08060d): headings and card headlines.
-- **Slate Text** (#6b6375): body text, notes, legends.
-- **Paper** (#ffffff): page and card background.
-- **Hairline** (#e5e4e7): every border, the dashed divider above "Why?".
-- **Parchment** (#f4f3ec): neutral chips and inline code.
-- **Night set** for dark mode: **Night** (#16171d) page, **Night Surface** (#1f2028), **Night Hairline** (#2e303a), **Night Text** (#9ca3af), **Night Ink** (#f3f4f6).
-- **Board Dark** (#403d39) and **Board Light** (#f0f0f0): the two halves of the evaluation bar.
+- **Ink** (#141414): headings and headline numbers. **Text** (#4a5550): body and notes.
+- **Ground** (#f6f7f4): the page. **Panel** (#ffffff): cards and side panels. **Hairline** (#dfe3dd): every border.
+- **Night set:** ground #121614, panel #1a201d, hairline #2c3531, text #a9b5af, ink #f2f4f1.
+
+### Status
+- **Danger** (#b8321f; #ff8a75 dark): errors, "what was wrong" lines, the budget-stopped spend line.
+- **Warn** (#8a5c00; #f2c14e dark): the spend line near the budget.
+- **Threat Red** (#d9534f): the border of the threat box over an 8% red wash.
+
+### Board
+- **Board squares:** light #e9eedf, dark #5e8a72 (tournament green), coordinates in #3f6b55 and #e9eedf (`web/src/Board.tsx`).
+- **Eval bar:** #f0f0f0 over #403d39. Practice only.
+- **Overlays:** red rgba(220, 60, 50, 0.6) on your piece in danger; green on a free piece missed; blue rgba(80, 140, 230, 0.85) for the player's own answer; yellow for the selected square and the last move.
 
 ### Verdict palette (fixed)
-- **Best** (#3a9d5d) ★, **Good** (#7fae52) 👍, **Book** (#a1744f) 📖, **Slip** (#d8b13a) ?!, **Mistake** (#e58f2a) ?, **Blunder** (#ca3431) ??. Used on the move badge on the board and as the left stripe of the feedback card.
-
-### Status colours
-- **Right Green** (#2a7a40) and **Wrong Red** (#b03a2e): the "what was right" and "what was wrong" lines in feedback text.
-- **Threat Red** (#d9534f): the border of the "Watch out" threat box, over an 8% red wash.
-- **Error Red** (#c0392b): app errors and the budget-stopped usage line.
-- **Established** (#d6f0dc on #1c5a2a) and **Tentative** (#f5e6b8 on #6b4e00): confidence chips on Blind spots cards.
-
-### Board overlays
-- **Select Yellow** (rgba(255, 215, 0, 0.55)): the selected square; a lighter yellow (rgba(255, 230, 0, 0.3)) marks the last move.
-- **Danger and opportunity marks**: red (rgba(220, 60, 50, 0.6)) on your piece that can be taken; green (rgba(60, 170, 90, 0.6)) on a free piece you missed. The legend under the board uses the same two swatches.
+**Best** #3a9d5d ★, **Good** #7fae52, **Book** #a1744f, **Slip** #d8b13a ?!, **Mistake** #e58f2a ?, **Blunder** #ca3431 ??. Used on the move badge and the feedback card border only.
 
 ### Named Rules
-**The Fixed Verdict Rule.** The six verdict colours follow the chess convention players already know and never change. They mean a move verdict and nothing else: never reuse them for buttons, charts or decoration.
+**The One Tangerine Rule.** A screen has at most one tangerine button, and it is the thing the player came to do.
 
-**The One Accent Rule.** Action Green is the only accent. Purple, blue or any new hue never becomes a second "brand" colour.
+**The Mustard Means Next Rule.** Mustard marks the next step or the coach's help. If a Play screen shows mustard (other than the masthead wordmark and focus ring), help has leaked into Play.
 
-**The Gold Means Help Rule.** Gold and cream mark the coach's help. If a screen shows gold, the player is being assisted.
+**The Fixed Verdict Rule.** The six verdict colours mean a move verdict and nothing else.
+
+**The Contrast Floor.** Body text 4.5:1 and large text 3:1 against its real background, in both themes. Audited on every page on 2026-12-21.
 
 ## Typography
 
-**Display Font:** system-ui (with 'Segoe UI', Roboto, sans-serif)
-**Body Font:** system-ui (with 'Segoe UI', Roboto, sans-serif)
-**Label/Mono Font:** ui-monospace (with Consolas, monospace), for move notation only
-
-**Character:** The native system face keeps the app feeling like a calm tool on the player's own device; weight, not a display font, carries the hierarchy.
+**Display:** Barlow Condensed 600/800, self-hosted via `@fontsource/barlow-condensed` (OFL-1.1). Uppercase for page titles (h2), the wordmark, buttons, tabs, badges and section labels.
+**Body:** system-ui. **Notation:** ui-monospace, chess moves only.
 
 ### Hierarchy
-- **Display** (500, 56px, -1.68px tracking; 36px below 1024px): page titles only.
-- **Headline** (500, 24px, 1.18 line height; 20px below 1024px): section heads.
-- **Title** (600, 1em, Ink): card headlines and hint-card heads.
-- **Body** (400, 18px / 1.45, 0.18px tracking; 16px below 1024px): all running text. Feedback and notes step down to 0.9em.
-- **Label** (400, 0.75em to 0.8em): chips, legends, the usage line, stepper steps.
-- **Notation** (700, monospace): move names (SAN) in the move lanes.
-
-### Named Rules
-**The Notation Rule.** Monospace is for chess moves only. Prose, numbers and labels stay in the system face.
+- **Cover figure** (800, 88px, line height 0.9): one result per page, e.g. the conversion rate on Where you lose, with its "n of m" in 30px beside it.
+- **Page title** (h2: 800, 34px, uppercase). Play has no visible title; a screen-reader h2 keeps the heading order.
+- **Section and card heads** (h3: system 650, 1.1em). The New game panel head uses the display face at 15px.
+- **Lede** (`.lede`): one plain sentence under the title saying what the page is for, at most 62ch.
+- **Body** (16px / 1.5). Notes 0.9em; small notes 0.8em.
+- **Labels** (display 600, 17px, uppercase, 0.04em): buttons and tabs.
 
 ## Layout
 
-Practice and Play use a two-column grid: the board column (up to 560px) on the left and a side column (at least 260px) on the right, 20px apart, inside a 1000px container. Below 860px the grid collapses to one column at 560px, board first. Supporting pages (Blind spots, Progress) use a 900px column with a card grid of auto-fit 300px columns and 16px gaps. Review boards shrink to 360px.
+The masthead (64px, bottle green) carries the wordmark and three groups: **Play / Train / Insights**. Train and Insights show a white sub-tab row (tangerine underline on the current page) and the mustard Today band, which names one next step from `/coach/home`. Play shows neither.
 
-Spacing steps are 4, 6, 8, 12, 16 and 20px. Panels in the side column stack with 10px gaps. In the chat's full-screen board view, the board grows to the available height (min(92vw, 100vh − 150px)).
+**Play and Practice:** a two-column grid, the board column up to 560px and a side column of at least 260px, 20px apart. The side column holds, top to bottom: status line (state, `assisted` badge, "Practice against Stockfish Level 3"), hint card, Why?, game actions, then the **New game** panel. Nothing sits above the board. Below 860px the grid becomes one column, board first.
 
-**The Board Beside Rule.** Anything the player must read to act on the current position (verdict, threats, hints, Why?) sits in the side column next to the board, never below the fold.
+**Other pages:** a page head, a lede, then cards in auto-fit columns. Caveats go in a `HowCounted` fold at the foot of the result they qualify.
+
+**Phone (375px):** no page may be wider than the screen (checked on all eight pages, 2026-12-21). The masthead wraps; tab rows scroll sideways inside themselves.
+
+**The Board Beside Rule.** Anything the player must read to act on the position sits in the side column beside the board, never above it.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from hairline borders, tonal washes and the left stripe of a feedback card, not from shadows. The only shadow is the small lift under move badges on the board (0 1px 3px rgba(0,0,0,0.5)), so they read above the pieces. The checkmate banner is an overlay band (72% black, or 88% green on a win), not a raised card.
-
-**The Flat Paper Rule.** Cards and panels never get drop shadows. Use a hairline border or a tonal wash instead.
+Flat. Depth comes from hairlines (1px, 1.5px on cards that carry a verdict) and tonal washes. The only shadow is the small lift under move badges on the board. The checkmate banner is an overlay band (72% black; 88% green on a win).
 
 ## Shapes
 
-Corners are gently rounded and stay small. 4px for small marks (eval bar, code, legend swatches), 6px for compact controls (hint button, lane rows), 8px for cards, feedback and the primary button, 10px for the hint card and chips, 14px for stepper pills, and full circles for move badges and lane numbers. Borders are 1px hairlines; the feedback card uses a 6px left border as its verdict stripe.
+Small, steady radii: 4px for the eval bar, rank squares and swatches; 8px for buttons and inputs; 10px for cards, the hint card and feedback; full pills for chips, badges and stepper steps; circles for move badges.
 
 ## Components
 
 ### Buttons
-- **Shape:** gently rounded (8px).
-- **Primary:** Action Green fill, white text, weight 600, 8px × 14px padding, no border. Disabled at 50% opacity.
-- **Toggle on (hint, Why?):** Hint Cream fill with a Hint Gold border and Board Dark text.
-- **Default:** the browser button, used for secondary actions (Undo, Resign, navigation).
+- **Primary:** tangerine fill, ink text, display 800 uppercase, 8px radius. One per screen.
+- **Secondary (default):** panel fill, bottle-green text and 1.5px border; green-soft on hover.
+- **Quiet:** no border or fill, for minor actions (Resign, My progress).
+- Disabled at 45% opacity. Focus: a 3px mustard ring.
 
-### Chips
-- **Style:** pill (10px), label size, Parchment fill by default.
-- **State:** Established (green) and Tentative (amber) show how sure a Blind-spot finding is.
+### Today band
+Mustard-soft strip under the tabs on Train and Insights: "TODAY" in display caps, one sentence, one tangerine button.
 
-### Cards / Containers
-- **Corner Style:** 8px (cards), 10px (hint card).
-- **Background:** Paper.
-- **Shadow Strategy:** none (see The Flat Paper Rule).
-- **Border:** 1px Hairline.
-- **Internal Padding:** 12px × 14px (cards), 10px × 12px (hint card).
+### Cover figure and rank (signature)
+The page's one number in 88px green capitals with "n of m" beside it, a plain sentence under it, and a rank of eight squares filled in proportion. Shown only when the sample is large enough.
 
-### Navigation
-- **Tabs:** a centred row of buttons with 8px gaps. The active tab is bold with a 2px underline.
+### How this is counted
+A `<details>` fold (`web/src/HowCounted.tsx`) with a display-caps summary in green. Holds method, sample-size caveats, engine settings and version ids. Never hides a denominator: the number and its "out of" stay on the face.
 
-### Feedback card (signature)
-A bordered card with a 6px left stripe in the verdict colour: Good, Slip, Mistake or Blunder. Inside, "right" lines in Right Green and "wrong" lines in Wrong Red, then a dashed divider and the coach's Why? explanation.
+### Cards and chips
+Panel cards with a hairline and 10px radius. Confidence chips: **Solid sample** (green-soft, solid border), **Early sign** (mustard-soft, dashed border), **Not enough data yet**.
 
-### Threat box (signature)
-"Watch out": a Threat Red 1px border over an 8% red wash, 8px radius. It names what the opponent threatens next.
+### Assisted badge
+Mustard-soft pill with mustard-ink display caps: `ASSISTED`. On every Practice screen and on a Play game where help was used.
 
-### Move badge (signature)
-A 22px circle at the top-right corner of the moved piece's square, filled with the verdict colour, white symbol, 1.5px white ring and the system's only shadow.
-
-### Evaluation bar (signature)
-A 22px-wide vertical bar beside the board, Board Light over Board Dark, with the height animating in 0.4s. The score label sits on the winning side's end. Shown only in Practice.
-
-### Hint stepper
-Three pill steps. Pending steps sit at 60% opacity; the next step gets a Hint Gold border; done steps fill with Hint Cream.
+### Feedback card, threat box, move badge, eval bar, hint stepper
+Unchanged in role from the first system: the feedback card border takes the verdict colour; the threat box is threat red over a red wash; the move badge is a 22px verdict circle at the moved piece's corner; the eval bar is 30px wide beside the board in Practice only; the hint stepper is five pills (Think, Idea, Piece, Why, Move) with the next step ringed in mustard and done steps filled.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Action Green (#3caa5a) as the only accent, including for the active tab underline.
-- **Do** keep the six verdict colours exactly as listed, and only for move verdicts.
-- **Do** keep help visuals (eval bar, move badges, red and green board marks, threat box, hint gold) in Practice only. Play and tests show none of them.
-- **Do** put feedback, threats and hints in the side column beside the board.
-- **Do** celebrate real success briefly (badge, a "right" line, confetti on a player's checkmate) and always pair it with the explanation.
-- **Do** respect reduced motion: confetti is hidden when the player asks for less motion.
+- **Do** give each screen one result and one tangerine action.
+- **Do** use the fixed mistake names everywhere a player reads them.
+- **Do** put every rate with its denominator on the face, and the method in "How this is counted".
+- **Do** keep help visuals (eval bar, move badges, marks, threat box, hints, `assisted`) in Practice only.
+- **Do** write for a player rated about 600: plain words, no engine jargon, no version ids up front.
+- **Do** check new colours against both themes before shipping.
 
 ### Don't:
-- **Don't** use the template purple (#aa3bff, and its dark-mode #c084fc). It is a Vite starter leftover in `web/src/index.css`; migrate the tab underline to Action Green.
+- **Don't** put settings or chrome above the board.
+- **Don't** show developer text to the player: command names, ports, depths, ids, pool sizes.
+- **Don't** add a second tangerine button, or use mustard for decoration.
+- **Don't** use a verdict colour for anything but a verdict.
 - **Don't** add drop shadows to cards or panels.
-- **Don't** use a verdict colour for anything other than a verdict.
-- **Don't** use gold or cream for anything except the coach's help.
-- **Don't** use monospace for anything except move notation.
+- **Don't** use monospace for anything but chess moves.
